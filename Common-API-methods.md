@@ -1,18 +1,18 @@
 <a name="api"></a>
 ### Common API methods
 
-* [create](#create)
-* [all, run](#all)
-* [find](#find)
-* [findOrCreate](#findorcreate)
-* [findOne](#findone)
-* [findById](#findbyid)
-* [update](#update)
-* [updateOrCreate, upsert](#upsert)
-* [count](#count)
-* [remove](#remove)
-* [destroy](#destroy)
-* [destroyAll](#destroyall)
+* [create](https://github.com/biggora/caminte/wiki/Common-API-methods#createcallback)
+* [all, run](https://github.com/biggora/caminte/wiki/Common-API-methods#allparams-callback)
+* [find](https://github.com/biggora/caminte/wiki/Common-API-methods#findparams-callback)
+* [findOrCreate](https://github.com/biggora/caminte/wiki/Common-API-methods#findorcreateparams-data-callback)
+* [findOne](https://github.com/biggora/caminte/wiki/Common-API-methods#findoneparams-callback)
+* [findById](https://github.com/biggora/caminte/wiki/Common-API-methods#findbyidid-callback)
+* [update](https://github.com/biggora/caminte/wiki/Common-API-methods#updateparams-data-callback)
+* [updateOrCreate, upsert](https://github.com/biggora/caminte/wiki/Common-API-methods#updateorcreateparams-data-callback)
+* [count](https://github.com/biggora/caminte/wiki/Common-API-methods#countparams-callback)
+* [remove](https://github.com/biggora/caminte/wiki/Common-API-methods#removeparams-callback)
+* [destroy](https://github.com/biggora/caminte/wiki/Common-API-methods#destroycallback)
+* [destroyAll](https://github.com/biggora/caminte/wiki/Common-API-methods#destroyallcallback)
 
 #### Just instantiate model
 
