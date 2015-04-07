@@ -1,5 +1,12 @@
-<a name="queries"></a>
-#### Query Interface API methods
+Rows and Documents can be retrieved through several static helper methods of models.
+
+Any model method which involves specifying query conditions can be executed two ways:
+
+When a callback function:
+
+is passed, the operation will be executed immediately with the results passed to the callback.
+is not passed, an instance of Query is returned, which provides a special QueryBuilder interface for you.
+Let's take a look at what happens when passing a callback:
 
 * [where](#where)
 * [gt](#gt)
