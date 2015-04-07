@@ -6,6 +6,7 @@ Welcome to the caminte wiki!
 * [Defining a Model](https://github.com/biggora/caminte/wiki/Defining-a-Model#defining)
 * [Schema data types](https://github.com/biggora/caminte/wiki/Schema-data-types#types)
 * [Accessing a Model](https://github.com/biggora/caminte/wiki/Defining-a-Model#accessing-a-model)
+* [Setup Relationships](https://github.com/biggora/caminte/wiki/Setup-Validations#setup-relationships)
 * [Setup Validations](https://github.com/biggora/caminte/wiki/Setup-Validations#validations)
 * [Common API methods](https://github.com/biggora/caminte/wiki/Common-API-methods#api)
 * [Define any Custom Method](https://github.com/biggora/caminte/wiki/Common-API-methods#custom)
