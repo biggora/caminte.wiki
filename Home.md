@@ -2,7 +2,7 @@ Welcome to the caminte wiki!
 
 ## Overview
 
-* [Connecting to DB](#connecting)
+* [Connecting to DB](https://github.com/biggora/caminte/wiki/Connecting-to-DB#connecting)
 * [Defining a Model](#defining)
 * [Accessing a Model](#accessing)
 * [Setup Validations](#validations)
