@@ -1,5 +1,4 @@
 <a name="adapter"></a>
-## Your own database adapter
 
 To use custom adapter, pass it's package name as first argument to `Schema` constructor:
 
