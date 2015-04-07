@@ -1,7 +1,5 @@
 <a name="queries"></a>
-### Queries
-
-#### API methods
+#### Query Interface API methods
 
 * [where](#where)
 * [gt](#gt)
