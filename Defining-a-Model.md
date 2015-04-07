@@ -21,3 +21,12 @@ var User = schema.define('User', {
     age:          Number
 });
 ```
+
+<a name="accessing"></a>
+### Accessing a Model
+
+```javascript
+// models also accessible in schema:
+schema.models.User;
+schema.models.Post;
+```
