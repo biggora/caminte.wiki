@@ -3,7 +3,7 @@
 
 * [MySQL/Maria](https://github.com/biggora/caminte/wiki/Connecting-to-DB#mysql)
 * [Redis](https://github.com/biggora/caminte/wiki/Connecting-to-DB#redis)
-* [SQlite 3](https://github.com/biggora/caminte/wiki/Connecting-to-DB#sqlite3)
+* [SQlite 3](https://github.com/biggora/caminte/wiki/Connecting-to-DB#sqlite)
 
 First, we need to define a connection.
 <a name="mysql"></a>
