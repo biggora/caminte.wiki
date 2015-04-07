@@ -3,9 +3,9 @@ Welcome to the caminte wiki!
 ## Overview
 
 * [Connecting to DB](https://github.com/biggora/caminte/wiki/Connecting-to-DB#connecting)
-* [Defining a Model](https://github.com/biggora/caminte/wiki/Defining-a-Model##defining)
-* [Schema data types](https://github.com/biggora/caminte/wiki/Schema-data-types##types)
-* [Accessing a Model](https://github.com/biggora/caminte/wiki/Defining-a-Model#accessing)
+* [Defining a Model](https://github.com/biggora/caminte/wiki/Defining-a-Model#defining)
+* [Schema data types](https://github.com/biggora/caminte/wiki/Schema-data-types#types)
+* [Accessing a Model](https://github.com/biggora/caminte/wiki/Defining-a-Model#accessing-a-model)
 * [Setup Validations](https://github.com/biggora/caminte/wiki/Setup-Validations#validations)
 * [Common API methods](https://github.com/biggora/caminte/wiki/Common-API-methods#api)
 * [Define any Custom Method](https://github.com/biggora/caminte/wiki/Common-API-methods#custom)
