@@ -8,6 +8,7 @@ is passed, the operation will be executed immediately with the results passed to
 is not passed, an instance of Query is returned, which provides a special QueryBuilder interface for you.
 Let's take a look at what happens when passing a callback:
 
+### Query Interface API
 * [where](#where)
 * [gt](#gt)
 * [gte](#gte)
