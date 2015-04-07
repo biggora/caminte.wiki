@@ -1,4 +1,3 @@
-<a name="api"></a>
 ### Common API methods
 
 * [create](https://github.com/biggora/caminte/wiki/Common-API-methods#createcallback)
