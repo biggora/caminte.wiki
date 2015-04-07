@@ -10,7 +10,7 @@ Welcome to the caminte wiki!
 * [Setup Validations](https://github.com/biggora/caminte/wiki/Setup-Validations#validations)
 * [Common API methods](https://github.com/biggora/caminte/wiki/Common-API-methods#api)
 * [Define any Custom Method](https://github.com/biggora/caminte/wiki/Common-API-methods#custom)
-* [Query Interface](https://github.com/biggora/caminte/wiki/Queries#queries)
+* [Query Interface](https://github.com/biggora/caminte/wiki/Query-Interface#queries)
 * [Middleware (Hooks)](https://github.com/biggora/caminte/wiki/Middleware#middleware)
 * [Object lifecycle](https://github.com/biggora/caminte/wiki/Object-lifecycle#lifecycle)
 * [Your own database adapter](https://github.com/biggora/caminte/wiki/Your-own-database-adapter#adapter)
