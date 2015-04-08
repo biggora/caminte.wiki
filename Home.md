@@ -3,7 +3,8 @@ Welcome to the caminte wiki!
 ## Overview
 
 * [Connecting to DB](https://github.com/biggora/caminte/wiki/Connecting-to-DB#connecting)
-* [Defining a Model](https://github.com/biggora/caminte/wiki/Defining-a-Model#defining)
+* [Defining a Model](https://github.com/biggora/caminte/wiki/Defining-a-Model#define-model)
+* [Define Indices](https://github.com/biggora/caminte/wiki/Defining-a-Model#define-indices)
 * [Schema data types](https://github.com/biggora/caminte/wiki/Schema-data-types#types)
 * [Accessing a Model](https://github.com/biggora/caminte/wiki/Defining-a-Model#accessing-a-model)
 * [Setup Relationships](https://github.com/biggora/caminte/wiki/Setup-Validations#setup-relationships)
