@@ -21,7 +21,7 @@ var User = schema.define('User', {
     age:          Number
 });
 ```
-#### Define Indexes
+#### Define Indices
 ```js
 // Add single-column index
 var User = schema.define('User', {
