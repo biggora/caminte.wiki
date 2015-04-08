@@ -61,3 +61,10 @@ var Student = schema.define("Student", {
     primaryKeys: ["stuID"]
 });
 ```
+#### Accessing a Model
+
+```js
+// models also accessible in schema:
+schema.models.User;
+schema.models.Post;
+```
