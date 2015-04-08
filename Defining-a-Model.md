@@ -1,4 +1,5 @@
 
+#### Define Model
 Models are defined through the `Schema` interface.
 
 ```javascript
@@ -19,4 +20,34 @@ var User = schema.define('User', {
     joinedAt:     Date,
     age:          Number
 });
+```
+#### Define Indexes
+```js
+// Add single-column index
+var User = schema.define('User', {
+    email:     { type: schema.String, "null": false, unique: true },
+    name:      { type: schema.String, "null": false, limit: 255, index: true },
+    content:   { type: schema.Text },
+    params:    { type: schema.JSON },
+    date:      { type: schema.Date,   default: Date.now },
+});
+
+// Add multi-column index
+var User = schema.define('User', {
+    email:          { type: schema.String, "null": false },
+    name:           { type: schema.String, "null": false },
+    birthDate:      { type: schema.Date },
+    pendingPeriod:  { type: schema.Number, default: 0 },
+    createdByAdmin: { type: schema.Boolean, default: 1 }
+}, {
+    indexes: {
+        idx_1: {
+            columns: 'email, createdByAdmin'
+        },
+        idx_2: {
+            columns: 'name'
+        }
+    }
+});
+
 ```
