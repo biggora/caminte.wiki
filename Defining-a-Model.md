@@ -51,3 +51,13 @@ var User = schema.define('User', {
 });
 
 ```
+
+#### Define Primary Keys
+```js
+var Student = schema.define("Student", {
+    stuID: { type: schema.Number },
+    school: { type: schema.String }
+}, {
+    primaryKeys: ["stuID"]
+});
+```
