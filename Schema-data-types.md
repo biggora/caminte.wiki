@@ -1,4 +1,4 @@
-<table cellpadding="5">
+<table border="1" cellpadding="5">
     <thead>
     <tr>
         <th rowspan="2">
@@ -11,8 +11,6 @@
         <th align="center">postgres</th>
         <th align="center">sqlite3</th>
         <th align="center">redis</th>
-        <th align="center">mongodb</th>
-        <th align="center">tingodb</th>
     </tr>
     </thead>
     <tbody>
@@ -20,8 +18,6 @@
         <td align="center" valign="top">
             Number
         </td>
-        <td align="center">INTEGER</td>
-        <td align="center">INTEGER</td>
         <td align="center">INTEGER</td>
         <td align="center">INTEGER</td>
         <td align="center">INTEGER</td>
@@ -35,8 +31,6 @@
         <td align="center">INTEGER</td>
         <td align="center">INTEGER</td>
         <td align="center">INTEGER</td>
-        <td align="center">INTEGER</td>
-        <td align="center">INTEGER</td>
     </tr>
     <tr>
         <td align="center" valign="top">
@@ -44,8 +38,6 @@
         </td>
         <td align="center">FLOAT</td>
         <td align="center">DOUBLE PRECISION</td>
-        <td align="center">REAL</td>
-        <td align="center">REAL</td>
         <td align="center">REAL</td>
         <td align="center">REAL</td>
     </tr>
@@ -57,16 +49,12 @@
         <td align="center">DOUBLE PRECISION</td>
         <td align="center">REAL</td>
         <td align="center">REAL</td>
-        <td align="center">REAL</td>
-        <td align="center">REAL</td>
     </tr>
     <tr>
         <td align="center" valign="top">
             Bolean
         </td>
         <td align="center">TINYINT</td>
-        <td align="center">BOOLEAN</td>
-        <td align="center">BOOLEAN</td>
         <td align="center">BOOLEAN</td>
         <td align="center">BOOLEAN</td>
         <td align="center">BOOLEAN</td>
@@ -79,15 +67,11 @@
         <td align="center">timestamp</td>
         <td align="center">DATETIME</td>
         <td align="center">DATETIME</td>
-        <td align="center">DATETIME</td>
-        <td align="center">DATETIME</td>
     </tr>
     <tr>
         <td align="center" valign="top">
             String
         </td>
-        <td align="center">VARCHAR</td>
-        <td align="center">VARCHAR</td>
         <td align="center">VARCHAR</td>
         <td align="center">VARCHAR</td>
         <td align="center">VARCHAR</td>
@@ -101,8 +85,6 @@
         <td align="center">TEXT</td>
         <td align="center">TEXT</td>
         <td align="center">TEXT</td>
-        <td align="center">TEXT</td>
-        <td align="center">TEXT</td>
     </tr>
     <tr>
         <td align="center" valign="top">
@@ -111,8 +93,6 @@
         <td align="center">TEXT</td>
         <td align="center">TEXT</td>
         <td align="center">TEXT</td>
-        <td align="center">Object</td>
-        <td align="center">TEXT</td>
         <td align="center">TEXT</td>
     </tr>
     <tr>
@@ -120,8 +100,6 @@
             BLOB<br>
             <i>no datatype specified</i>
         </td>
-        <td align="center">NONE</td>
-        <td align="center">NONE</td>
         <td align="center">NONE</td>
         <td align="center">NONE</td>
         <td align="center">NONE</td>
