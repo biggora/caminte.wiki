@@ -1,5 +1,6 @@
-<a name="lifecycle"></a>
-## Object lifecycle:
+[Back to Overview](https://github.com/biggora/caminte/wiki)
+
+#### Object lifecycle:
 
 ```javascript
 var user = new User;
