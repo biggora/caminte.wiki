@@ -1,3 +1,4 @@
+#### Relational databases
 <table border="0" cellpadding="5">
     <thead>
     <tr>
@@ -10,7 +11,7 @@
         <th align="center">mysql</th>
         <th align="center">postgres</th>
         <th align="center">sqlite3</th>
-        <th align="center">redis</th>
+        <th align="center">firebird</th>
     </tr>
     </thead>
     <tbody>
@@ -107,7 +108,8 @@
     </tr>
     </tbody>
 </table>
-<!-- Document or. DB -->
+<!-- Document-oriented DB -->
+#### Document-oriented databases
 <table border="0" cellpadding="5">
     <thead>
     <tr>
