@@ -1,3 +1,5 @@
+[Back to Overview](https://github.com/biggora/caminte/wiki)
+
 #### Setup Relationships
 
 ```javascript
