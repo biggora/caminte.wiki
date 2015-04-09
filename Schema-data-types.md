@@ -1,4 +1,4 @@
-<table border="1" cellpadding="5">
+<table border="0" cellpadding="5">
     <thead>
     <tr>
         <th rowspan="2">
