@@ -14,6 +14,6 @@ Welcome to the caminte wiki!
 * [Define any Custom Method](https://github.com/biggora/caminte/wiki/Common-API-methods#custom)
 * [Query Interface](https://github.com/biggora/caminte/wiki/Query-Interface#queries)
 * [Middleware (Hooks)](https://github.com/biggora/caminte/wiki/Middleware#middleware)
-* [Object lifecycle](https://github.com/biggora/caminte/wiki/Object-lifecycle#lifecycle)
+* [Object lifecycle](https://github.com/biggora/caminte/wiki/Middleware#object-lifecycle)
 * [Your own database adapter](https://github.com/biggora/caminte/wiki/Your-own-database-adapter#adapter)
 * [Running tests](https://github.com/biggora/caminte/wiki/unning-tests#running_tests)
