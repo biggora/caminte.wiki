@@ -1,4 +1,4 @@
-<a name="connecting"></a>
+[Back to Overview](https://github.com/biggora/caminte/wiki)
 ### Connecting to DB
 
 * [MySQL/Maria](https://github.com/biggora/caminte/wiki/Connecting-to-DB#mysql)
