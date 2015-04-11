@@ -10,9 +10,12 @@
 #### Config parameters
 
 - _object_ __config__: can contain any of the following optional properties
+  - _string_ __driver__:
+     - default value: `null`
+     - adapter to use when connecting to database server
   - _string_ __user__:
      - default value: `process.env.USER`
-     - PostgreSQL user
+     - Database user
   - _string_ __database__:
      - default value: `process.env.USER`
      - database to use when connecting to database server
