@@ -2,10 +2,11 @@
 ### Connecting to DB
 
 * [Config parameters](https://github.com/biggora/caminte/wiki/Connecting-to-DB#config-parameters)
-* [MySQL/MariaDB](https://github.com/biggora/caminte/wiki/Connecting-to-DB#mysql)
-* [SQlite 3](https://github.com/biggora/caminte/wiki/Connecting-to-DB#sqlite)
-* [PostgreSQL](https://github.com/biggora/caminte/wiki/Connecting-to-DB#postgres)
-* [Redis](https://github.com/biggora/caminte/wiki/Connecting-to-DB#redis)
+  * Exaples
+    * [MySQL/MariaDB](https://github.com/biggora/caminte/wiki/Connecting-to-DB#mysql)
+    * [SQlite 3](https://github.com/biggora/caminte/wiki/Connecting-to-DB#sqlite)
+    * [PostgreSQL](https://github.com/biggora/caminte/wiki/Connecting-to-DB#postgres)
+    * [Redis](https://github.com/biggora/caminte/wiki/Connecting-to-DB#redis)
 
 #### Config parameters
 
