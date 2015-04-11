@@ -87,7 +87,7 @@
             Text
         </td>
         <td align="center">TEXT</td>
-        <td align="center">JSON</td>
+        <td align="center">TEXT</td>
         <td align="center">TEXT</td>
         <td align="center">TEXT</td>
     </tr>
@@ -96,7 +96,7 @@
             Json
         </td>
         <td align="center">TEXT</td>
-        <td align="center">TEXT</td>
+        <td align="center">JSON</td>
         <td align="center">TEXT</td>
         <td align="center">TEXT</td>
     </tr>
