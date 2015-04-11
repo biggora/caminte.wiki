@@ -19,7 +19,7 @@
      - default value: `null`
      - user's password for database server
   - _number_ __port__:
-     - default value: `5432`
+     - default value: `depends by adapter`
      - port to use when connecting to database server
      - will support unix domain sockets in future
      - used to initialize underlying net.Stream()
@@ -27,6 +27,9 @@
      - default value: `null`
      - host address of database server
      - used to initialize underlying net.Stream()
+  - _bool_ __pool__:
+     - default value: `false`
+     - used pooling connections to connect to server
   - _bool_ __ssl__:
      - default value: `false`
      - whether to try SSL/TLS to connect to server
