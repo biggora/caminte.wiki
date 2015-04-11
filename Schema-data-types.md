@@ -48,6 +48,15 @@
     </tr>
     <tr>
         <td align="center" valign="top">
+            Double
+        </td>
+        <td align="center">FLOAT</td>
+        <td align="center">DOUBLE PRECISION</td>
+        <td align="center">REAL</td>
+        <td align="center">REAL</td>
+    </tr>
+    <tr>
+        <td align="center" valign="top">
             Real
         </td>
         <td align="center">REAL</td>
