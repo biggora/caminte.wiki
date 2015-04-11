@@ -69,7 +69,7 @@
             Date
         </td>
         <td align="center">DATETIME</td>
-        <td align="center">timestamp</td>
+        <td align="center">TIMESTAMP</td>
         <td align="center">DATETIME</td>
         <td align="center">DATETIME</td>
     </tr>
