@@ -51,7 +51,7 @@
             Real
         </td>
         <td align="center">REAL</td>
-        <td align="center">DOUBLE PRECISION</td>
+        <td align="center">REAL</td>
         <td align="center">REAL</td>
         <td align="center">REAL</td>
     </tr>
