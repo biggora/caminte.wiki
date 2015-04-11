@@ -14,18 +14,18 @@
      - PostgreSQL user
   - _string_ __database__:
      - default value: `process.env.USER`
-     - database to use when connecting to PostgreSQL server
+     - database to use when connecting to database server
   - _string_ __password__:
      - default value: `null`
-     - user's password for PostgreSQL server
+     - user's password for database server
   - _number_ __port__:
      - default value: `5432`
-     - port to use when connecting to PostgreSQL server
+     - port to use when connecting to database server
      - will support unix domain sockets in future
      - used to initialize underlying net.Stream()
   - _string_ __host__:
      - default value: `null`
-     - host address of PostgreSQL server
+     - host address of database server
      - used to initialize underlying net.Stream()
   - _bool_ __ssl__:
      - default value: `false`
