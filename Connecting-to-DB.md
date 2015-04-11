@@ -2,7 +2,7 @@
 ### Connecting to DB
 
 * [Config parameters](https://github.com/biggora/caminte/wiki/Connecting-to-DB#config-parameters)
-  * Example connection
+  * [Example connection](https://github.com/biggora/caminte/wiki/Connecting-to-DB#mysql)
     * [MySQL/MariaDB](https://github.com/biggora/caminte/wiki/Connecting-to-DB#mysql)
     * [SQlite 3](https://github.com/biggora/caminte/wiki/Connecting-to-DB#sqlite)
     * [PostgreSQL](https://github.com/biggora/caminte/wiki/Connecting-to-DB#postgres)
@@ -39,8 +39,9 @@
 
 
 First, we need to define a connection.
+
 <a name="mysql"></a>
-#### MySQL
+#### MySQL/MariaDB
 
 For MySQL database need install [mysql client](https://github.com/felixge/node-mysql/). Then:
 
