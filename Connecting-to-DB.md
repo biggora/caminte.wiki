@@ -43,7 +43,7 @@ For MySQL database need install [mysql client](https://github.com/felixge/node-m
 ```javascript
     var caminte = require('caminte'),
     Schema = caminte.Schema,
-    db = {
+    config = {
          driver     : "mysql", // mariadb
          host       : "localhost",
          port       : "3306",
@@ -53,7 +53,7 @@ For MySQL database need install [mysql client](https://github.com/felixge/node-m
          pool       : true // optional for use pool directly 
     };
 
-    var schema = new Schema(db.driver, db);
+    var schema = new Schema(config.driver, config);
 ```
 <a name="sqlite"></a>
 #### SQLite
@@ -65,12 +65,12 @@ For SQLite database need install [sqlite3 client](https://github.com/development
 ```javascript
     var caminte = require('caminte'),
     Schema = caminte.Schema,
-    db = {
+    config = {
          driver     : "sqlite3",
          database   : "/db/mySite.db"
     };
 
-    var schema = new Schema(db.driver, db);
+    var schema = new Schema(config.driver, config);
 ```
 
 <a name="postgres"></a>
@@ -83,7 +83,7 @@ For PostgreSQL database need install [postgres client](https://github.com/brianc
 ```javascript
     var caminte = require('caminte'),
     Schema = caminte.Schema,
-    db = {
+    config = {
          driver     : "postgres",
          host       : "localhost",
          port       : "5432",
@@ -93,7 +93,7 @@ For PostgreSQL database need install [postgres client](https://github.com/brianc
          pool       : true // optional for use pool directly 
     };
 
-    var schema = new Schema(db.driver, db);
+    var schema = new Schema(config.driver, config);
 ```
 
 <a name="redis"></a>
@@ -106,11 +106,11 @@ For Redis database need install [redis client](https://github.com/mranney/node_r
 ```javascript
     var caminte = require('caminte'),
     Schema = caminte.Schema,
-    db = {
+    config = {
          driver     : "redis",
          host       : "localhost",
          port       : "6379"
     };
 
-    var schema = new Schema(db.driver, db);
+    var schema = new Schema(config.driver, config);
 ```
