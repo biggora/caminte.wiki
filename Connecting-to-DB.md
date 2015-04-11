@@ -21,8 +21,6 @@
   - _number_ __port__:
      - default value: `depends by adapter`
      - port to use when connecting to database server
-     - will support unix domain sockets in future
-     - used to initialize underlying net.Stream()
   - _string_ __host__:
      - default value: `null`
      - host address of database server
