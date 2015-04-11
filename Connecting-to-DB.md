@@ -62,7 +62,7 @@ For MySQL database need install [mysql client](https://github.com/felixge/node-m
     var schema = new Schema(config.driver, config);
 ```
 <a name="sqlite"></a>
-#### SQLite
+#### SQLite 3
 
 For SQLite database need install [sqlite3 client](https://github.com/developmentseed/node-sqlite3/). Then:
 
