@@ -1,12 +1,13 @@
 [Back to Overview](https://github.com/biggora/caminte/wiki)
 ### Connecting to DB
 
+* [Config parameters](https://github.com/biggora/caminte/wiki/Connecting-to-DB#mysql)
 * [MySQL/MariaDB](https://github.com/biggora/caminte/wiki/Connecting-to-DB#mysql)
 * [SQlite 3](https://github.com/biggora/caminte/wiki/Connecting-to-DB#sqlite)
 * [PostgreSQL](https://github.com/biggora/caminte/wiki/Connecting-to-DB#postgres)
 * [Redis](https://github.com/biggora/caminte/wiki/Connecting-to-DB#redis)
 
-#### parameters
+#### Config parameters
 
 - _object_ __config__: can contain any of the following optional properties
   - _string_ __user__:
