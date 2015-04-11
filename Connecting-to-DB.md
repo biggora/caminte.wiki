@@ -1,7 +1,7 @@
 [Back to Overview](https://github.com/biggora/caminte/wiki)
 ### Connecting to DB
 
-* [Config parameters](https://github.com/biggora/caminte/wiki/Connecting-to-DB#mysql)
+* [Config parameters](https://github.com/biggora/caminte/wiki/Connecting-to-DB#config-parameters)
 * [MySQL/MariaDB](https://github.com/biggora/caminte/wiki/Connecting-to-DB#mysql)
 * [SQlite 3](https://github.com/biggora/caminte/wiki/Connecting-to-DB#sqlite)
 * [PostgreSQL](https://github.com/biggora/caminte/wiki/Connecting-to-DB#postgres)
