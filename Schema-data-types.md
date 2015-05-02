@@ -121,7 +121,7 @@
     </tr>
     </tbody>
 </table>
-<!-- Document-oriented DB -->
+<!-- Document-oriented DB 
 #### Document-oriented databases
 <table border="0" cellpadding="5">
     <thead>
@@ -227,3 +227,4 @@
     </tr>
     </tbody>
 </table>
+-->
