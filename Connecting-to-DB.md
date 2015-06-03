@@ -56,7 +56,7 @@ For MySQL database need install [mysql client](https://github.com/felixge/node-m
          port       : "3306",
          username   : "test",
          password   : "test",
-         database   : "test"
+         database   : "test",
          pool       : true // optional for use pool directly 
     };
 
@@ -96,7 +96,7 @@ For PostgreSQL database need install [postgres client](https://github.com/brianc
          port       : "5432",
          username   : "test",
          password   : "test",
-         database   : "test"
+         database   : "test",
          pool       : true // optional for use pool directly 
     };
 
