@@ -64,7 +64,7 @@
     </tr>
     <tr>
         <td align="center" valign="top">
-            Bolean
+            Boolean
         </td>
         <td align="center">TINYINT</td>
         <td align="center">BOOLEAN</td>
