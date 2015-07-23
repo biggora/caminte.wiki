@@ -2,7 +2,7 @@
 
 * [Setup Relationships](https://github.com/biggora/caminte/wiki/Setup-Relationships-&-Validations#setup-relationships)
 * [Setup Validations](https://github.com/biggora/caminte/wiki/Setup-Relationships-&-Validations#setup-relationships)
-* [Custom Relationships](https://github.com/biggora/caminte/wiki/Setup-Relationships-&-Validations#setup-relationships)
+* [Custom Relationships](https://github.com/biggora/caminte/wiki/Setup-Relationships-&-Validations#custom-validations)
 
 #### Setup Relationships
 
@@ -47,12 +47,18 @@ user.isValid(function (valid) {
 #### Custom Validations
 
 ```js
-User.validatesPresenceOf('name', 'email')
-User.validatesLengthOf('password', {min: 5, message: {min: 'Password is too short'}});
-User.validatesInclusionOf('gender', {in: ['male', 'female']});
-User.validatesExclusionOf('domain', {in: ['www', 'billing', 'admin']});
-User.validatesNumericalityOf('age', {int: true});
-User.validatesUniquenessOf('email', {message: 'email is not unique'});
+
+function customValidator(err, done) {
+    process.nextTick(function () {
+         if (this.name === 'bad') { err(); }
+         done();
+    });
+});
+
+User.validateAsync('name', customValidator, {message: 'Bad name'});
+
+var user = new User({name: 'Peter'});
+user.isValid(); // false (because async validation setup)
 
 user.isValid(function (valid) {
     if (!valid) {
