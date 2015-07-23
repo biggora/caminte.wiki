@@ -1,5 +1,9 @@
 [Back to Overview](https://github.com/biggora/caminte/wiki)
 
+* [Setup Relationships](https://github.com/biggora/caminte/wiki/Setup-Relationships-&-Validations#setup-relationships)
+* [Setup Validations](https://github.com/biggora/caminte/wiki/Setup-Relationships-&-Validations#setup-relationships)
+* [Custom Relationships](https://github.com/biggora/caminte/wiki/Setup-Relationships-&-Validations#setup-relationships)
+
 #### Setup Relationships
 
 ```javascript
@@ -24,6 +28,23 @@ user.save(function (err) {
 ```
 
 #### Setup Validations
+
+```js
+User.validatesPresenceOf('name', 'email')
+User.validatesLengthOf('password', {min: 5, message: {min: 'Password is too short'}});
+User.validatesInclusionOf('gender', {in: ['male', 'female']});
+User.validatesExclusionOf('domain', {in: ['www', 'billing', 'admin']});
+User.validatesNumericalityOf('age', {int: true});
+User.validatesUniquenessOf('email', {message: 'email is not unique'});
+
+user.isValid(function (valid) {
+    if (!valid) {
+        user.errors // hash of errors {attr: [errmessage, errmessage, ...], attr: ...}
+    }
+})
+```
+
+#### Custom Validations
 
 ```js
 User.validatesPresenceOf('name', 'email')
