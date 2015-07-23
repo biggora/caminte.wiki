@@ -46,23 +46,44 @@ user.isValid(function (valid) {
 
 #### Custom Validations
 
+##### Sync
+
 ```js
 
-function customValidator(err, done) {
+function userNameValidator(err) {
+     if (this.name === 'bad') { err(); }
+});
+
+User.validate('name', userNameValidator, {message: 'Bad name'});
+
+var user = new User({name: 'Peter'});
+user.isValid(); // true
+user.name = 'bad';
+user.isValid(); // false
+```
+
+##### Async
+
+```js
+
+function userNameValidator(err, done) {
     process.nextTick(function () {
          if (this.name === 'bad') { err(); }
          done();
     });
 });
 
-User.validateAsync('name', customValidator, {message: 'Bad name'});
+User.validateAsync('name', userNameValidator, {message: 'Bad name'});
 
 var user = new User({name: 'Peter'});
-user.isValid(); // false (because async validation setup)
 
-user.isValid(function (valid) {
-    if (!valid) {
-        user.errors // hash of errors {attr: [errmessage, errmessage, ...], attr: ...}
-    }
+user.isValid(); // false (because async validation setup)
+user.isValid(function (isValid) {
+     isValid; // true
+})
+user.name = 'bad';
+user.isValid(); // false
+user.isValid(function (isValid) {
+     isValid; // false
 })
 ```
