@@ -32,9 +32,9 @@ Post.create(function(err){
 });
 // same as new Post({userId: user.id});
 user.posts.build
-// save as Post.create({userId: user.id}, function(err){
+// same as Post.create({userId: user.id}, function(err){
    // your code here
-});
+// });
 user.posts.create(function(err){
    // your code here
 });
