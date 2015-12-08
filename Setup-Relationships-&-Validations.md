@@ -2,7 +2,7 @@
 
 * [Setup Relationships](https://github.com/biggora/caminte/wiki/Setup-Relationships-&-Validations#setup-relationships)
 * [Setup Validations](https://github.com/biggora/caminte/wiki/Setup-Relationships-&-Validations#setup-relationships)
-* [Custom Relationships](https://github.com/biggora/caminte/wiki/Setup-Relationships-&-Validations#custom-validations)
+* [Custom Validations](https://github.com/biggora/caminte/wiki/Setup-Relationships-&-Validations#custom-validations)
 
 #### Setup Relationships
 
