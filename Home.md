@@ -2,7 +2,7 @@ Welcome to the Caminte ORM wiki!
 
 ## Overview
 
-* [Adapter Configiguration parameters](https://github.com/biggora/caminte/wiki/Connecting-to-DB#config-parameters)
+* [Adapter Configuration parameters](https://github.com/biggora/caminte/wiki/Connecting-to-DB#config-parameters)
 * [Connecting to DB](https://github.com/biggora/caminte/wiki/Connecting-to-DB#connecting)
 * [Defining a Model](https://github.com/biggora/caminte/wiki/Defining-a-Model#define-model)
 * [Define Indices](https://github.com/biggora/caminte/wiki/Defining-a-Model#define-indices)
