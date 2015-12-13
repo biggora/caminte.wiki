@@ -39,13 +39,13 @@ User.validatesUniquenessOf('email', {message: 'email is not unique'});
 
 user.isValid(function (valid) {
     if (!valid) {
-        user.errors // hash of errors {attr: [errmessage, errmessage, ...], attr: ...}
+        return console.log(user.errors); // hash of errors {attr: [errmessage, errmessage, ...], attr: ...}
     }
-})
+});
 ```
 
 #### Custom Validations
-
+Recomended async.
 ##### Sync
 
 ```js
