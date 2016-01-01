@@ -51,7 +51,25 @@ Add the following strings in `app.js`.
 var models = require('./models');
 models.init(app);
 ```
+
+## Create Model
+```
+$ caminte -m User active:int name email password note:text created:date
+```
+
 ## Accessing a Model
 ```
 var User = req.app.models.User;
+```
+
+## Create model and routes
+```
+$ caminte -c User active:int name email password note:text created:date
+```
+
+## 
+The file routes/index.js contains the logic for a request against the main homepage. It loads the models module and uses it to load all the users from the database.
+
+```
+
 ```
