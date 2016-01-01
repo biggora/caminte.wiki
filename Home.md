@@ -20,4 +20,5 @@ Welcome to the Caminte ORM wiki!
 * [Your own database adapter](https://github.com/biggora/caminte/wiki/Your-own-database-adapter#adapter)
 * [Running tests](https://github.com/biggora/caminte/wiki/unning-tests#running_tests)
 
+## Fast Start
 * [Usage with Express.JS](https://github.com/biggora/caminte/wiki/usage-with-express.js)
