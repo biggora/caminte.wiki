@@ -53,7 +53,7 @@ models.init(app);
 ```
 
 ## Create model and routes
-All models of our application are located as separate files in the models folder. If you want to add a new model, just add it to this folder and everything will work automagically. Also you can use the caminte CLI's caminte -m name [fields].
+All models of our application are located as separate files in the models folder. If you want to add a new model, just add it to this folder and everything will work automagically. Also you can use the caminte CLI's `caminte -m name [fields]`. [more details](https://github.com/biggora/caminte-cli#create-model)
 
 ```
 $ caminte -c User active:int name email password note:text created:date
