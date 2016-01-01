@@ -60,7 +60,7 @@ Will be created two files
 `-- routes
     `-- users.js
 ```
-The file routes/users.js contains the logic for a request against the main homepage. It loads the models module and uses it to load all the users from the database.
+The file `routes/users.js` contains the logic for a request against the main homepage. It loads the models module and uses it to load all the users from the database.
 
 ```
 
