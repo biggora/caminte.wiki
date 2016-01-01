@@ -22,6 +22,8 @@ var User = schema.define('User', {
     age:          Number
 });
 ```
+Create CaminteJS Models in few minutes with [online model creator](http://www.camintejs.com/en/creator). 
+
 #### Define Indices
 ```js
 // Add single-column index
