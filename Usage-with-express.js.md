@@ -52,23 +52,13 @@ var models = require('./models');
 models.init(app);
 ```
 
-## Create Model
-```
-$ caminte -m User active:int name email password note:text created:date
-```
-
-## Accessing a Model
-```
-var User = req.app.models.User;
-```
-
 ## Create model and routes
+All models of our application are located as separate files in the models folder. If you want to add a new model, just add it to this folder and everything will work automagically. Also you can use the caminte CLI's caminte -m name [fields].
+
 ```
 $ caminte -c User active:int name email password note:text created:date
 ```
-
-## 
-The file routes/index.js contains the logic for a request against the main homepage. It loads the models module and uses it to load all the users from the database.
+The file routes/users.js contains the logic for a request against the main homepage. It loads the models module and uses it to load all the users from the database.
 
 ```
 
