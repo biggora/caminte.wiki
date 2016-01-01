@@ -21,4 +21,4 @@ Welcome to the Caminte ORM wiki!
 * [Running tests](https://github.com/biggora/caminte/wiki/unning-tests#running_tests)
 
 ## Fast Start
-* [Usage with Express.JS](https://github.com/biggora/caminte/wiki/usage-with-express.js)
+* [Usage with Express.JS](https://github.com/biggora/caminte-cli/wiki/Usage-with-express.js)
