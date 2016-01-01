@@ -23,20 +23,15 @@ Running this command will create the folders config, migrations and models, like
 .
 | 
 |-- models
-|   |-- User.js
 |   `-- ...
 |-- routes
-|   |-- users.js
 |   `-- ...
 |-- test
 |   |-- model
-|   |   |-- user.js
 |   |   `-- ...
 |   |-- route
-|   |   |-- user.js
 |   |   `-- ...
 |   |-- unit
-|   |   |-- user.js
 |   |   `-- ...
 |   `-- tests.js
 |-- models.js
