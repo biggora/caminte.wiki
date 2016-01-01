@@ -18,7 +18,29 @@ This will install the respective packages and uses the upcoming stable release o
 ```
 node_modules/.bin/caminte --init
 ```
-
+Running this command will create the folders config, migrations and models, like that
+```
+.
+| 
+|-- models
+|   |-- User.js
+|   `-- ...
+|-- routes
+|   |-- users.js
+|   `-- ...
+|-- test
+|   |-- model
+|   |   |-- user.js
+|   |   `-- ...
+|   |-- route
+|   |   |-- user.js
+|   |   `-- ...
+|   |-- unit
+|   |   |-- user.js
+|   |   `-- ...
+|   `-- tests.js
+`-- database.js
+```
 ## Implementing an app
 
 
