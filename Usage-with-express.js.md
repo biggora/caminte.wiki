@@ -39,9 +39,15 @@ Running this command will create the folders config, migrations and models, like
 |   |   |-- user.js
 |   |   `-- ...
 |   `-- tests.js
+|-- models.js
 `-- database.js
 ```
 ## Implementing an app
+As an example application we will create a very basic and simple todo tool, which allows the creation of users and the management of their tasks.
 
+In order to create a maintainable application, we will put all the database logic into the models folder. When the application gets fired up, caminte will async the models with the database and afterwards start the server. This way we don't clutter the application while making use of caminte's features.
 
-
+```js
+var models = require('./models');
+models.init(app);
+```
