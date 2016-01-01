@@ -50,7 +50,7 @@ All models of our application are located as separate files in the models folder
 ## Create model and routes
 
 ```
-$ caminte --crud User active:bool name email password note:text created:date
+$ node_modules/.bin/caminte --crud User active:bool name email password note:text created:date
 ```
 Will be create two files
 ```
