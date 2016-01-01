@@ -16,7 +16,7 @@ npm install --save caminte caminte-cli sqlite3
 ```
 This will install the respective packages and uses the upcoming stable release of caminte. We can now let the caminte CLI initialize the project's directory:
 ```
-node_modules/.bin/caminte --init
+$ node_modules/.bin/caminte --init
 ```
 Running this command will create the folders config, migrations and models, like that
 ```
@@ -46,8 +46,12 @@ Running this command will create the folders config, migrations and models, like
 As an example application we will create a very basic and simple todo tool, which allows the creation of users and the management of their tasks.
 
 In order to create a maintainable application, we will put all the database logic into the models folder. When the application gets fired up, caminte will async the models with the database and afterwards start the server. This way we don't clutter the application while making use of caminte's features.
-
+Add the following strings in `app.js`.
 ```js
 var models = require('./models');
 models.init(app);
+```
+## Accessing a Model
+```
+var User = req.app.models.User;
 ```
