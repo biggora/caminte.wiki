@@ -52,7 +52,7 @@ All models of our application are located as separate files in the models folder
 ```
 $ caminte --crud User active:bool name email password note:text created:date
 ```
-Will be created two files
+Will be create two files
 ```
 .
 |-- models
@@ -60,8 +60,8 @@ Will be created two files
 `-- routes
     `-- users.js
 ```
-The file `routes/users.js` contains the logic for a request against the main homepage. It loads the models module and uses it to load all the users from the database.
-
+The file `routes/users.js` contains the logic for a request to load, create or delete the users from the database.
+Add the following string in `app.js`.
 ```
-
+app.use('/users', require('./routes/users.js'));
 ```
