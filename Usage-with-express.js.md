@@ -62,6 +62,6 @@ Will be create two files
 ```
 The file `routes/users.js` contains the logic for a request to load, create or delete the users from the database.
 Add the following string in `app.js`.
-```
+```js
 app.use('/users', require('./routes/users.js'));
 ```
