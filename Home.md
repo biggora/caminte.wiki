@@ -18,7 +18,7 @@ Welcome to the Caminte ORM wiki!
 * [Middleware (Hooks)](https://github.com/biggora/caminte/wiki/Middleware#middleware)
 * [Object lifecycle](https://github.com/biggora/caminte/wiki/Middleware#object-lifecycle)
 * [Your own database adapter](https://github.com/biggora/caminte/wiki/Your-own-database-adapter#adapter)
-* [Running tests](https://github.com/biggora/caminte/wiki/unning-tests#running_tests)
+* [Running tests](https://github.com/biggora/caminte/wiki/Running-tests)
 
 ## Fast Start
 * [Usage with Express.JS](https://github.com/biggora/caminte-cli/wiki/Usage-with-express.js)
