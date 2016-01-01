@@ -51,12 +51,19 @@ Add the following strings in `app.js`.
 var models = require('./models');
 models.init(app);
 ```
-
+All models of our application are located as separate files in the models folder. If you want to add a new model, just add it to this folder and everything will work automagically. Also you can use the caminte CLI's `caminte --model name [fields]`, [more details](https://github.com/biggora/caminte-cli#create-model)
 ## Create model and routes
-All models of our application are located as separate files in the models folder. If you want to add a new model, just add it to this folder and everything will work automagically. Also you can use the caminte CLI's `caminte -m name [fields]`. [more details](https://github.com/biggora/caminte-cli#create-model)
 
 ```
-$ caminte -c User active:int name email password note:text created:date
+$ caminte --crud User active:bool name email password note:text created:date
+```
+Will be created two files
+```
+.
+|-- models
+|   `-- User.js
+`-- routes
+    `-- users.js
 ```
 The file routes/users.js contains the logic for a request against the main homepage. It loads the models module and uses it to load all the users from the database.
 
