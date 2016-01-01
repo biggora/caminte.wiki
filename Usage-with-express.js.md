@@ -16,7 +16,7 @@ npm install --save caminte caminte-cli sqlite3
 ```
 This will install the respective packages and uses the upcoming stable release of caminte. We can now let the caminte CLI initialize the project's directory:
 ```
-$ node_modules/.bin/caminte --init
+$ node_modules/.bin/caminte --init -a sqlite3
 ```
 Running this command will create the folders config, migrations and models, like that
 ```
@@ -52,7 +52,7 @@ All models of our application are located as separate files in the models folder
 ```
 $ node_modules/.bin/caminte --crud User active:bool name email password note:text created:date
 ```
-Will be create two files
+Will be create two files:
 ```
 .
 |-- models
@@ -64,4 +64,9 @@ The file `routes/users.js` contains the logic for a request to load, create or d
 Add the following string in `app.js`.
 ```js
 app.use('/users', require('./routes/users.js'));
+```
+
+## Start App
+```
+$ SET AUTOUPDATE=1 & npm start
 ```
