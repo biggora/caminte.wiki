@@ -35,6 +35,10 @@ user.posts.build
 // same as Post.create({userId: user.id}, function(err){
    // your code here
 // });
+// use promise
+Post.create({userId: user.id}).then(function(created){
+   // your code here
+});
 user.posts.create(function(err){
    // your code here
 });
@@ -64,6 +68,10 @@ Post.all({where: {userId: 2}, order: 'id', limit: 10, skip: 20}, function(err, p
 user.posts(function(err, posts){
    // your code here
 })
+// use promise
+Post.all({where:{userId: 2}, order: 'id', limit: 10, skip: 20}).then(function (founds) {
+   // your code here
+});
 ```
 
 <a name="find"></a>
