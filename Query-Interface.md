@@ -1,6 +1,6 @@
 [Back to Overview](https://github.com/biggora/caminte/wiki)
 
-_This page describes the source in the repository. In the release on npm (0.4.1) an `or` was not a real OR on the SQL adapters, and an unknown operator was ignored._
+_This page describes the source in the repository. In the release on npm (0.4.1) an `or` was not a real OR on the SQL adapters, an unknown operator was ignored, and `where` given one object ignored it._
 
 Rows and documents are read and written through the static methods of a
 model. Every method that takes conditions runs in one of two ways:
@@ -27,7 +27,17 @@ const posts = await Post.find().where('published', true).desc('created');
 
 `all()`, `find()`, `findOne()` and `remove()` answer the builder when
 they get no argument (for `all`, `find` and `findOne`: no callback and no
-`where`).
+`where`). Given a condition and no callback, the first three answer a
+promise, which runs the query at once and has no `order`, `limit` or
+`where` on it:
+
+```javascript
+// TypeError: User.find(...).order is not a function
+User.find({ where: { active: true } }).order('created DESC');
+
+// the order in the object
+User.find({ where: { active: true }, order: 'created DESC' }, callback);
+```
 
 ### Query Interface API
 * [where](#where)
@@ -78,7 +88,10 @@ in `where`, `order` or `fields` must be a plain identifier or a property
 of the model.
 
 <a name="where"></a>
-#### #where(key, val)
+#### #where(key, val), #where(conditions)
+
+One condition, or every condition of one object. A key alone is kept for
+the operator that follows.
 
 ```javascript
 var Query = User.find();
@@ -88,6 +101,11 @@ Query.run({}, function(err, users){
 });
 // the same as prev
 User.find({where: {userId: user.id}}, function(err, users){
+   // your code here
+});
+
+// several conditions at once
+User.find().where({ role: 'admin', active: true }).all(function (err, users) {
    // your code here
 });
 ```
