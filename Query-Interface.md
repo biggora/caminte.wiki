@@ -1,12 +1,33 @@
-Rows and Documents can be retrieved through several static helper methods of models.
+[Back to Overview](https://github.com/biggora/caminte/wiki)
 
-Any model method which involves specifying query conditions can be executed two ways:
+_This page describes the source in the repository. In the release on npm (0.4.1) an `or` was not a real OR on the SQL adapters, and an unknown operator was ignored._
 
-When a callback function:
+Rows and documents are read and written through the static methods of a
+model. Every method that takes conditions runs in one of two ways:
 
-is passed, the operation will be executed immediately with the results passed to the callback.
-is not passed, an instance of Query is returned, which provides a special QueryBuilder interface for you.
-Let's take a look at what happens when passing a callback:
+- with a callback: it runs at once, and answers to the callback;
+- without a callback and without a condition: it answers a `Query`, the
+  query builder, which chains conditions and runs when told to.
+
+```javascript
+// with a callback
+Post.find({ where: { published: true }, order: 'created DESC' }, function (err, posts) {
+   // your code here
+});
+
+// the builder
+var Query = Post.find();
+Query.where('published', true).desc('created');
+Query.run({}, function (err, posts) {
+   // your code here
+});
+// the same, awaited: `await` runs the builder
+const posts = await Post.find().where('published', true).desc('created');
+```
+
+`all()`, `find()`, `findOne()` and `remove()` answer the builder when
+they get no argument (for `all`, `find` and `findOne`: no callback and no
+`where`).
 
 ### Query Interface API
 * [where](#where)
@@ -14,12 +35,14 @@ Let's take a look at what happens when passing a callback:
 * [gte](#gte)
 * [lt](#lt)
 * [lte](#lte)
-* [ne](#ne)
-* [in, inq] (#in)
+* [ne, neq](#ne)
+* [in, inq](#in)
 * [nin](#nin)
 * [regex](#regex)
 * [like](#like)
 * [nlike](#nlike)
+* [between](#between)
+* [or](#or)
 * [sort, order](#sort)
 * [group](#group)
 * [asc](#asc)
@@ -27,24 +50,40 @@ Let's take a look at what happens when passing a callback:
 * [limit](#limit)
 * [skip](#skip)
 * [slice](#slice)
-* [between](#between)
+* [Running the query](#running)
 
-#### Example Queries
-```javascript
-var Query = User.find();
-Query.where('active', 1);
-Query.order('id DESC');
-Query.run({}, function(err, users) {
-   // your code here
-});
-```
+<a name="queries"></a>
+#### The operators in a `where`
+
+| Operator | Meaning | Example |
+|----------|---------|---------|
+| `gt`, `gte` | greater than, or equal | `{ age: { gt: 18 } }` |
+| `lt`, `lte` | less than, or equal | `{ age: { lt: 65 } }` |
+| `ne`, `neq` | not equal | `{ status: { ne: 'deleted' } }` |
+| `in`, `inq` | one of | `{ role: { in: ['admin'] } }` |
+| `nin` | none of | `{ role: { nin: ['banned'] } }` |
+| `like`, `nlike` | a pattern with `%` and `_` (a case-insensitive regular expression on Neo4j) | `{ name: { like: '%john%' } }` |
+| `regex` | a regular expression, `/pattern/flags` or a `RegExp` | `{ name: { regex: '/^a/i' } }` |
+| `between` | from, to | `{ age: { between: [18, 65] } }` |
+| `or` | a list of conditions of which at least one has to hold | `{ or: [{ age: { lt: 18 } }, { age: { gt: 65 } }] }` |
+
+The keys of a `where` are combined with AND. An empty `or` matches
+nothing. `or` is supported by sqlite3, mysql, mariadb, postgres,
+firebird, cassandra, memory, nano (couchdb), arango, neo4j, couchbase,
+mongo, mongoose and tingodb; not by redis, rethinkdb and riak.
+
+An unknown operator is refused with `Unsupported where operator "..."` by
+the SQL adapters, cassandra, arango, neo4j and couchbase. A column named
+in `where`, `order` or `fields` must be a plain identifier or a property
+of the model.
+
 <a name="where"></a>
 #### #where(key, val)
 
 ```javascript
 var Query = User.find();
 Query.where('userId', user.id);
-Query.run({}, function(err, count){
+Query.run({}, function(err, users){
    // your code here
 });
 // the same as prev
@@ -52,10 +91,12 @@ User.find({where: {userId: user.id}}, function(err, users){
    // your code here
 });
 ```
+
 <a name="gt"></a>
 #### #gt(key, val)
 
-Specifies a greater than expression.
+Greater than. The short form needs the key first: `where('userId')`
+remembers it for the operator that follows.
 
 ```javascript
 Query.gt('userId', 100);
@@ -71,182 +112,121 @@ User.find({
    // your code here
 });
 ```
+
 <a name="gte"></a>
 #### #gte(key, val)
 
-Specifies a greater than or equal to expression.
+Greater than or equal.
 
 ```javascript
 Query.gte('userId', 100);
 Query.where('userId').gte(100);
-// the same as prev
-User.find({
-      where: {
-         userId: {
-              gte : 100
-         }
-      }
-    }}, function(err, users){
-   // your code here
-});
 ```
+
 <a name="lt"></a>
 #### #lt(key, val)
 
-Specifies a less than expression.
+Less than.
 
 ```javascript
 Query.lt('visits', 100);
 Query.where('visits').lt(100);
-// the same as prev
-Post.find({
-      where: {
-         visits: {
-              lt : 100
-         }
-      }
-    }}, function(err, posts){
-   // your code here
-});
 ```
+
 <a name="lte"></a>
 #### #lte(key, val)
 
-Specifies a less than or equal to expression.
+Less than or equal.
 
 ```javascript
 Query.lte('visits', 100);
 Query.where('visits').lte(100);
-// the same as prev
-Post.find({
-      where: {
-         visits: {
-              lte : 100
-         }
-      }
-    }}, function(err, posts){
-   // your code here
-});
 ```
-<a name="ne"></a>
-#### #ne(key, val)
 
-Matches all values that are not equal to the value specified in the query.
+<a name="ne"></a>
+#### #ne(key, val), #neq(key, val)
+
+Not equal.
 
 ```javascript
 Query.ne('userId', 100);
-Query.where('userId').ne(100);
-// the same as prev
-User.find({
-      where: {
-         userId: {
-              ne : 100
-         }
-      }
-    }}, function(err, users){
-   // your code here
-});
+Query.where('userId').neq(100);
 ```
-<a name="in"></a>
-#### #in(key, val)
 
-Matches any of the values that exist in an array specified in the query.
+<a name="in"></a>
+#### #in(key, val), #inq(key, val)
+
+One of the values.
 
 ```javascript
 Query.in('userId', [1,5,7,9]);
-Query.where('userId').in([1,5,7,9]);
-// the same as prev
-User.find({
-      where: {
-         userId: {
-              in : [1,5,7,9]
-         }
-      }
-    }}, function(err, users){
-   // your code here
-});
+Query.where('userId').inq([1,5,7,9]);
 ```
+
+<a name="nin"></a>
+#### #nin(key, val)
+
+None of the values.
+
+```javascript
+Query.nin('id', [1,2,3]);
+```
+
 <a name="regex"></a>
 #### #regex(key, val)
 
-Selects rows where values match a specified regular expression.
+A regular expression.
 
 ```javascript
 Query.regex('title', 'intel');
 Query.where('title').regex('intel');
-// the same as prev
-Post.find({
-      where: {
-         title: {
-              regex : 'intel'
-         }
-      }
-    }}, function(err, posts){
-   // your code here
-});
 ```
+
 <a name="like"></a>
 #### #like(key, val)
 
-Pattern matching using a simple regular expression comparison.
+A pattern with `%` and `_`.
 
 ```javascript
-Query.like('title', 'intel');
-// the same as prev
-Post.find({
-      where: {
-         title: {
-              like : 'intel'
-         }
-      }
-    }}, function(err, posts){
-   // your code here
-});
+Query.like('title', '%intel%');
 ```
+
 <a name="nlike"></a>
 #### #nlike(key, val)
 
-Pattern not matching using a simple regular expression comparison.
+Not the pattern.
 
 ```javascript
-Query.nlike('title', 'intel');
-// the same as prev
-Post.find({
-      where: {
-         title: {
-              nlike : 'intel'
-         }
-      }
-    }}, function(err, posts){
-   // your code here
-});
+Query.nlike('title', '%intel%');
 ```
-<a name="nin"></a>
-#### #nin(key, val)
 
-Matches values that do not exist in an array specified to the query.
+<a name="between"></a>
+#### #between(key, val)
+
+From, to.
 
 ```javascript
-Query.nin('id', [1,2,3]);
-// the same as prev
-Post.find({
-      where: {
-          title : {
-                   nin : [1,2,3]
-          }
-      }
-    }}, function(err, posts){
-   // your code here
-});
+Query.between('created', ['2013-01-01','2013-01-08']);
 ```
+
+<a name="or"></a>
+#### #or(values)
+
+A list of conditions of which at least one has to hold.
+
+```javascript
+Query.or([{ age: { lt: 18 } }, { age: { gt: 65 } }]);
+```
+
 <a name="sort"></a>
-#### #sort(key, val)
+#### #sort(key, val), #order(key, val)
 
-Sets the sort column and direction.
+The column and the direction. `-column` alone means descending.
 
 ```javascript
 Query.sort('title DESC');
 Query.sort('title', 'DESC');
+Query.order('-title');
 // the same as prev
 Post.find({
       order: 'title DESC'
@@ -254,56 +234,42 @@ Post.find({
    // your code here
 });
 ```
+
 <a name="group"></a>
 #### #group(key)
 
-Sets the group by column.
+Group by a column. The SQL adapters only.
 
 ```javascript
 Query.group('title');
-// is the same as
-Post.find({
-      group: 'title'
-    }}, function(err, posts){
-   // your code here
-});
 ```
+
 <a name="asc"></a>
 #### #asc(key)
 
-Sets the sort column and direction ASC.
+Ascending order.
 
 ```javascript
 Query.asc('title');
-// is the same as
+// the same as
 Query.sort('title ASC');
-// the same as prev
-Post.find({
-      order: 'title ASC'
-    }}, function(err, posts){
-   // your code here
-});
 ```
+
 <a name="desc"></a>
 #### #desc(key)
 
-Sets the sort column and direction DESC.
+Descending order.
 
 ```javascript
 Query.desc('title');
-// is the same as
+// the same as
 Query.sort('title DESC');
-// the same as prev
-Post.find({
-      order: 'title DESC'
-    }}, function(err, posts){
-   // your code here
-});
 ```
+
 <a name="skip"></a>
 #### #skip(val)
 
-The skip method specifies at which row the database should begin returning results.
+Where to begin.
 
 ```javascript
 Query.skip(10);
@@ -314,24 +280,20 @@ Post.find({
    // your code here
 });
 ```
+
 <a name="limit"></a>
 #### #limit(val)
 
-The limit method specifies the max number of rows to return.
+How many rows at the most.
 
 ```javascript
 Query.limit(10);
-// the same as prev
-Post.find({
-      limit: 10
-    }}, function(err, posts){
-   // your code here
-});
 ```
-<a name="slice"></a>
-#### #slice(val)
 
-Limits the number of elements projected from an array. Supports skip and limit slices.
+<a name="slice"></a>
+#### #slice([skip, limit])
+
+Both at once.
 
 ```javascript
 Query.slice([20,10]);
@@ -343,21 +305,12 @@ Post.find({
    // your code here
 });
 ```
-<a name="between"></a>
-#### #between(key, val)
 
-Check whether a value is within a range of values.
+<a name="running"></a>
+#### Running the query
 
-```javascript
-Query.between('created', ['2013-01-01','2013-01-08']);
-// the same as prev
-Post.find({
-      where: {
-         created: {
-            between : ['2013-01-01','2013-01-08']
-         }
-      }
-    }}, function(err, posts){
-   // your code here
-});
-```
+- `all(params, callback)`, `run` and `exec`: the records; `params` adds to what the chain built
+- `find(params, callback)`: the same
+- `findOne(params, callback)`: one record, or `null`
+- `remove(params, callback)`: deletes the records that match
+- `await` runs `all` (the builder is thenable)

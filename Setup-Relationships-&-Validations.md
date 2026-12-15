@@ -1,17 +1,23 @@
 [Back to Overview](https://github.com/biggora/caminte/wiki)
 
-* [Setup Relationships](https://github.com/biggora/caminte/wiki/Setup-Relationships-&-Validations#setup-relationships)
-* [Setup Validations](https://github.com/biggora/caminte/wiki/Setup-Relationships-&-Validations#setup-relationships)
-* [Custom Validations](https://github.com/biggora/caminte/wiki/Setup-Relationships-&-Validations#custom-validations)
+* [Setup Relationships](#setup-relationships)
+* [Setup Validations](#setup-validations)
+* [Custom Validations](#custom-validations)
+
+_This page describes the source in the repository._
 
 #### Setup Relationships
 
 ```javascript
 User.hasMany(Post,   {as: 'posts',  foreignKey: 'userId'});
-// creates instance methods:
-// user.posts(conds)
-// user.posts.build(data) // like new Post({userId: user.id});
-// user.posts.create(data) // build and save
+// creates a scope on the instance:
+// user.posts(callback)                  the records
+// user.posts.build(data)                // like new Post({userId: user.id});
+// user.posts.create(data, callback)     // build and save
+// user.posts.update(query, data, callback)
+// user.posts.remove(query, callback)
+// user.posts.destroy(id, callback)
+// user.posts.destroyAll(callback)
 
 Post.belongsTo(User, {as: 'author', foreignKey: 'userId'});
 // creates instance methods:
@@ -26,6 +32,9 @@ user.save(function (err) {
     post.save(console.log);
 });
 ```
+
+The scope and the getter take a callback; they do not return a promise.
+There is no `hasAndBelongsToMany`.
 
 #### Setup Validations
 
@@ -44,45 +53,53 @@ user.isValid(function (valid) {
 });
 ```
 
+Every options object takes `message` (a string, or one per failed
+check), and `if` / `unless` (a function, or the name of a method or a
+property of the instance) to run the validation only sometimes. A `null`
+or empty value fails a validation unless `allowNull` or `allowBlank` is
+set.
+
+`isValid()` answers with a promise without a callback:
+`const valid = await user.isValid();`. `save`, `create` and
+`updateAttributes` validate first, and answer a `ValidationError` whose
+`details.instance.errors` holds the messages.
+
 #### Custom Validations
 Recomended async.
 ##### Sync
 
 ```js
-
 function userNameValidator(err) {
      if (this.name === 'bad') { err(); }
-});
+}
 
 User.validate('name', userNameValidator, {message: 'Bad name'});
 
 var user = new User({name: 'Peter'});
-user.isValid(); // true
+user.isValid(function (valid) { valid; // true });
 user.name = 'bad';
-user.isValid(); // false
+user.isValid(function (valid) { valid; // false });
 ```
 
 ##### Async
 
 ```js
-
 function userNameValidator(err, done) {
+    var user = this;
     process.nextTick(function () {
-         if (this.name === 'bad') { err(); }
+         if (user.name === 'bad') { err(); }
          done();
     });
-});
+}
 
 User.validateAsync('name', userNameValidator, {message: 'Bad name'});
 
 var user = new User({name: 'Peter'});
 
-user.isValid(); // false (because async validation setup)
 user.isValid(function (isValid) {
      isValid; // true
 })
 user.name = 'bad';
-user.isValid(); // false
 user.isValid(function (isValid) {
      isValid; // false
 })

@@ -1,10 +1,16 @@
 [Back to Overview](https://github.com/biggora/caminte/wiki)
 
+_This page describes the source in the repository._
+
+<a name="middleware"></a>
 #### Middleware (Hooks)
 
-The following callbacks supported:
+A hook is a static function of the model. The `before` hooks get `next`,
+which they call to go on; the `after` hooks get `done`. The instance is `this`.
 
     - afterInitialize
+    - beforeValidation
+    - afterValidation
     - beforeCreate
     - afterCreate
     - beforeSave
@@ -13,52 +19,61 @@ The following callbacks supported:
     - afterUpdate
     - beforeDestroy
     - afterDestroy
-    - beforeValidation
-    - afterValidation
-
 
 ```javascript
-User.afterUpdate = function (next) {
+// a timestamp: beforeSave runs on save() of a new record and of an
+// existing one, and what is written is taken from the instance after it
+User.beforeSave = function (next) {
     this.updated_ts = new Date();
-    this.save();
-    // Pass control to the next
+    next();
+};
+
+// the second argument of beforeUpdate is what is about to be written
+User.beforeUpdate = function (next, data) {
+    data.updated_ts = new Date();
     next();
 };
 ```
 
-Each callback is class method of the model, it should accept single argument: `next`, this is callback which
-should be called after end of the hook. Except `afterInitialize` because this method is syncronous (called after `new Model`).
+A hook that saves the instance (`afterUpdate` calling `this.save()`) runs
+again on every save, without end. A hook cannot answer with an error: it
+calls `next`, or it throws, which rejects the call.
 
+`afterInitialize` gets no callback: it runs in the constructor, and
+returns.
+
+<a name="object-lifecycle"></a>
 #### Object lifecycle:
 
 ```javascript
 var user = new User;
 // afterInitialize
 user.save(callback);
-// beforeValidation
-// afterValidation
 // beforeSave
-// beforeCreate
-// afterCreate
+// beforeCreate        (a new record; beforeUpdate for an existing one)
+// afterCreate         (afterUpdate)
 // afterSave
 // callback
 user.updateAttribute('email', 'email@example.com', callback);
-// beforeValidation
-// afterValidation
+// beforeSave
 // beforeUpdate
 // afterUpdate
+// afterSave
 // callback
 user.destroy(callback);
 // beforeDestroy
 // afterDestroy
 // callback
 User.create(data, callback);
-// beforeValidate
-// afterValidate
+// beforeValidation, afterValidation   (when the model has validations)
 // beforeCreate
 // afterCreate
 // callback
 ```
 
-Read the tests for usage examples: ./test/common_test.js
-Validations: ./test/validations_test.js
+Every save runs the validation first (`beforeValidation`,
+`afterValidation`), and answers a `ValidationError` for an invalid
+record. `Model.create()` does not run the save hooks.
+
+Read the tests for usage examples: `test/schema/hooks.js` and
+`test/schema/validation.js` in the repository.

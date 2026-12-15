@@ -1,6 +1,6 @@
 ### Defining a Model
 
-Models are defined through the `Schema` interface.
+Models are defined through the `Schema` interface:
 
 ```javascript
 // define models
@@ -22,11 +22,14 @@ var User = schema.define('User', {
 });
 ```
 
+The properties, the indices and the primary keys:
+[Defining a Model](https://github.com/biggora/caminte/wiki/Defining-a-Model#define-model).
+
 <a name="accessing"></a>
 ### Accessing a Model
 
 ```javascript
-// models also accessible in schema:
+// models also accessible in schema, under the name they were defined with:
 schema.models.User;
 schema.models.Post;
 ```

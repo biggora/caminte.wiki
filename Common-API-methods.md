@@ -1,19 +1,34 @@
 [Back to Overview](https://github.com/biggora/caminte/wiki)
 
+_This page describes the source in the repository. Every method takes a callback and returns a promise without one._
+
+<a name="api"></a>
 #### Common API methods
 
-* [create](https://github.com/biggora/caminte/wiki/Common-API-methods#createcallback)
-* [all, run](https://github.com/biggora/caminte/wiki/Common-API-methods#allparams-callback)
-* [find](https://github.com/biggora/caminte/wiki/Common-API-methods#findparams-callback)
-* [findOrCreate](https://github.com/biggora/caminte/wiki/Common-API-methods#findorcreateparams-data-callback)
-* [findOne](https://github.com/biggora/caminte/wiki/Common-API-methods#findoneparams-callback)
-* [findById](https://github.com/biggora/caminte/wiki/Common-API-methods#findbyidid-callback)
-* [update](https://github.com/biggora/caminte/wiki/Common-API-methods#updateparams-data-callback)
-* [updateOrCreate, upsert](https://github.com/biggora/caminte/wiki/Common-API-methods#updateorcreateparams-data-callback)
-* [count](https://github.com/biggora/caminte/wiki/Common-API-methods#countparams-callback)
-* [remove](https://github.com/biggora/caminte/wiki/Common-API-methods#removeparams-callback)
-* [destroy](https://github.com/biggora/caminte/wiki/Common-API-methods#destroycallback)
-* [destroyAll](https://github.com/biggora/caminte/wiki/Common-API-methods#destroyallcallback)
+* [create](#create)
+* [all, run](#all)
+* [find](#find)
+* [findOrCreate](#findorcreate)
+* [findOne](#findone)
+* [findById](#findbyid)
+* [update](#update)
+* [updateOrCreate, upsert](#upsert)
+* [count](#count)
+* [remove](#remove)
+* [destroy](#destroy)
+* [destroyAll](#destroyall)
+* [Scope](#scope)
+* [Define any Custom Method](#custom)
+
+The same call with a promise:
+
+```javascript
+Post.create({ title: 'Hello' }).then(function (created) {
+   // your code here
+});
+// or with async / await
+const created = await Post.create({ title: 'Hello' });
+```
 
 #### Just instantiate model
 
@@ -22,40 +37,33 @@
 ```
 
 <a name="create"></a>
-#### #create(callback)
+#### #create(data, [callback])
 
-Save model (of course async)
+Save a new model.
 
 ```javascript
 Post.create(function(err){
    // your code here
 });
-// same as new Post({userId: user.id});
-user.posts.build
-// same as Post.create({userId: user.id}, function(err){
-   // your code here
-// });
-// use promise
-Post.create({userId: user.id}).then(function(created){
+// with data
+Post.create({title: 'Hello'}, function(err, post){
    // your code here
 });
-user.posts.create(function(err){
+// through the scope of a hasMany: a Post with the userId of the user
+user.posts.create({title: 'Hello'}, function(err, post){
    // your code here
 });
 ```
 
-<a name="all"></a>
-#### #all(params, callback)
+`create` validates the data first and answers a `ValidationError` for an
+invalid record. It runs the `beforeCreate` and `afterCreate` hooks.
 
-Get all instances
+<a name="all"></a>
+#### #all([params], [callback])
+
+Get the instances.
 
 ```javascript
-// all published posts
-var Query = Post.all();
-Query.where('published', true).desc('date');
-Query.run({}, function(err, post){
-   // your code here
-});
 // all posts
 Post.all(function(err, posts){
    // your code here
@@ -67,44 +75,43 @@ Post.all({where: {userId: 2}, order: 'id', limit: 10, skip: 20}, function(err, p
 // the same as prev
 user.posts(function(err, posts){
    // your code here
-})
-// use promise
-Post.all({where:{userId: 2}, order: 'id', limit: 10, skip: 20}).then(function (founds) {
-   // your code here
 });
 ```
 
-<a name="find"></a>
-#### #find(params, callback)
-
-Find instances
+With no callback and no condition, `all` answers the [query builder](https://github.com/biggora/caminte/wiki/Query-Interface#queries),
+which `await` runs:
 
 ```javascript
-// all posts
-Post.find(function(err, posts){
+const posts = await Post.all({where: {userId: 2}, order: 'id', limit: 10, skip: 20});
+```
+
+`params`: `where`, `order`, `limit`, `skip` (`offset`), `fields`, `group`.
+
+<a name="find"></a>
+#### #find([params], [callback])
+
+The same method as `all`.
+
+```javascript
+// all posts by user
+Post.find({where: {userId: 2}, order: 'id', limit: 10, skip: 20}, function(err, posts){
    // your code here
 });
 
-// all posts by user
+// the query builder
 var Query = Post.find();
 Query.where('userId', 2);
 Query.order('id', 'ASC');
 Query.skip(20).limit(10);
-
-Query.run({},function(err, posts){
-   // your code here
-});
-
-// the same as prev
-Post.find({where: {userId: user.id}, order: 'id', limit: 10, skip: 20}, function(err, posts){
+Query.run({}, function(err, posts){
    // your code here
 });
 ```
 
 <a name="findorcreate"></a>
-#### #findOrCreate(params, data, callback)
+#### #findOrCreate(query, data, [callback])
 
-Find if exists or create instance.
+Answer the record the query finds, or create one from the query and the data.
 
 ```javascript
 // find user by email
@@ -119,26 +126,26 @@ User.findOrCreate({
 ```
 
 <a name="findone"></a>
-#### #findOne(params, callback)
+#### #findOne([params], [callback])
 
-Get one latest instance
-{where: {published: true}, order: 'date DESC'}
+Get one instance; `null` when nothing matches.
+
 ```javascript
-Post.findOne({where: {published: true}, order: 'date DESC'}, function(err, post){
+Post.findOne({where: {published: true}, order: 'created DESC'}, function(err, post){
    // your code here
 });
-// or
+// the same as prev
 var Query = Post.findOne();
-Query.where('published',true).desc('date');
+Query.where('published', true).desc('created');
 Query.run({}, function(err, post){
    // your code here
 });
 ```
 
 <a name="findbyid"></a>
-#### #findById(id, callback)
+#### #findById(id, [callback])
 
-Find instance by id
+Find instance by id; `null` when there is none.
 
 ```javascript
 User.findById(1, function(err, user){
@@ -147,9 +154,9 @@ User.findById(1, function(err, user){
 ```
 
 <a name="upsert"></a>
-#### #updateOrCreate(params, data, callback)
+#### #updateOrCreate(query, data, [callback])
 
-Update if exists or create instance
+Update if the query finds a record, or create one from the query and the data. `upsert` is another name of it.
 
 ```javascript
 Post.updateOrCreate({
@@ -170,10 +177,11 @@ User.updateOrCreate({
       // your code here
 });
 ```
-<a name="update"></a>
-#### #update(params, data, callback)
 
-Update if exists instance
+<a name="update"></a>
+#### #update(filter, data, [callback])
+
+Update the records the filter matches; answers `{ affected: n }`. Not on memory, http and riak.
 
 ```javascript
 User.update({
@@ -182,7 +190,7 @@ User.update({
         }
     }, {
       active: 0
-    }, function(err, user){
+    }, function(err, result){
       // your code here
 });
 // or
@@ -192,37 +200,47 @@ User.update({
        }
      }, {
        tag: 'city'
-     }, function(err, post){
+     }, function(err, result){
        // your code here
  });
 ```
 
 <a name="count"></a>
-#### #count(params, callback)
+#### #count([params], [callback])
 
-Count instances
+Count instances. The condition can be given as it is, or inside a `where`.
 
 ```javascript
 // count posts by user
 Post.count({where: {userId: user.id}}, function(err, count){
    // your code here
 });
+Post.count({userId: user.id}, function(err, count){
+   // your code here
+});
+// all of them
+Post.count(function(err, count){
+   // your code here
+});
 ```
 
 <a name="remove"></a>
-#### #remove(params, callback)
+#### #remove(params, [callback])
 
-Remove instances.
+Remove the instances that match.
 
 ```javascript
 // remove all unpublished posts
-Post.remove({where: {published: false}},function(err){
+Post.remove({where: {published: false}}, function(err){
+   // your code here
+});
+Post.remove({published: false}, function(err){
    // your code here
 });
 ```
 
 <a name="destroy"></a>
-#### #destroy(callback)
+#### #destroy([callback])
 
 Destroy instance
 
@@ -238,18 +256,22 @@ User.destroyById(22, function(err) {
 });
 ```
 
-<a name="destroyall"></a>
-#### #destroyAll(callback)
+`destroyById` answers a `NotFoundError` when there is no record with that id.
 
-Destroy all instances
+<a name="destroyall"></a>
+#### #destroyAll([callback])
+
+Destroy every instance of the model. It takes no condition: to remove
+the records of a condition, `remove` is the method.
 
 ```javascript
 User.destroyAll(function(err){
    // your code here
 });
 ```
+
 <a name="scope"></a>
-### Define scope
+#### Scope
 
 ```javascript
 Post.scope('active', { published : true });
@@ -257,11 +279,17 @@ Post.scope('active', { published : true });
 Post.active(function(err, posts){
     // your code here
 });
-
+// with a condition of its own, added to the one of the scope
+Post.active({ where: { title: 'Hello' } }, function(err, posts){
+    // your code here
+});
 ```
 
+A scope reads the database on every call. A `hasMany` relation makes a
+scope on the instance: `user.posts`.
+
 <a name="custom"></a>
-### Define any Custom Method
+#### Define any Custom Method
 
 ```javascript
 User.prototype.getNameAndAge = function () {
