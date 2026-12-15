@@ -43,7 +43,7 @@ The settings of a model (the third argument): `primaryKeys`, `indexes`,
 and `table` (or `collection` on MongoDB) for a name other than the one of
 the model.
 
-Create CaminteJS Models in few minutes with [online model creator](http://www.camintejs.com/en/creator).
+Create CaminteJS Models in few minutes with [online model creator](http://www.gordejev.lv/en/creator).
 
 #### Define Indices
 
